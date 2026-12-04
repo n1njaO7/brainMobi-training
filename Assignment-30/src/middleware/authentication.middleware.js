@@ -1,5 +1,5 @@
 const bcrypt = require("bcryptjs");
-
+const {generateAccessToken} = require("./utils/token")
 async function authentication(req,res){
 
         const user = await User.findOne({
@@ -27,6 +27,7 @@ async function authentication(req,res){
 
     // Authentication successful
     const accessToken = generateAccessToken(user);
+    res.cookie("userToken",accessToken)
 
     res.status(200).json({
         success: true,
@@ -37,3 +38,4 @@ async function authentication(req,res){
 module.exports = {
     authentication
 }
+

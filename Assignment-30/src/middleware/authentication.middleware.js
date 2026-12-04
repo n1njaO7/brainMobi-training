@@ -1,6 +1,6 @@
 const bcrypt = require("bcryptjs");
 
-async function authentication(req,res,next){
+async function authentication(req,res){
 
         const user = await User.findOne({
         email: req.body.email
@@ -33,9 +33,7 @@ async function authentication(req,res,next){
         message: "Login successful",
         token: accessToken
     });
-    next ();
 }
 module.exports = {
     authentication
 }
-

@@ -42,3 +42,22 @@ function issLegal(user:User):boolean{
     return user.age>=18
 }
 console.log(issLegal(user));
+
+
+interface Users {
+	name: string;
+	age: number;
+}
+function sumOfAge(user1: Users, user2: Users) {
+	return user1.age + user2.age;
+};
+
+// Example usage
+const result = sumOfAge({
+	name: "harkirat",
+	age: 20
+}, {
+	name: "raman",
+	age: 21
+});
+console.log(result); // Output: 41

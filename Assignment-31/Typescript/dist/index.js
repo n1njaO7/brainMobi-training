@@ -1,30 +1,19 @@
 "use strict";
+// //We don't need to explicitly define the type in const , it takes the type by default
+// const name = "Ashmit"
+// console.log(name)
 Object.defineProperty(exports, "__esModule", { value: true });
-//We don't need to explicitly define the type in const , it takes the type by default
-const name = "Ashmit";
-console.log(name);
-function greet(firstName) {
-    console.log(`Hello ${firstName}`);
+function sumOfAge(user1, user2) {
+    return user1.age + user2.age;
 }
-greet("Ashmit");
-//here function add type is by default based on parameter and we can also explicitly define types of function
-function add(a, b) {
-    return a + b;
-}
-console.log(add(5, 7));
-function isLegal(age) {
-    return age >= 18;
-}
-console.log(isLegal(19));
-const user = {
-    firstName: "harkirat",
-    lastName: "singh",
-    email: "email@gmail.com",
+;
+// Example usage
+const result = sumOfAge({
+    name: "harkirat",
+    age: 20
+}, {
+    name: "raman",
     age: 21
-};
-console.log(user);
-function issLegal(user) {
-    return user.age >= 18;
-}
-console.log(issLegal(user));
+});
+console.log(result); // Output: 9
 //# sourceMappingURL=index.js.map
